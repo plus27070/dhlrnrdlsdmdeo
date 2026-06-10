@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waxing Service Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7f9f4;
+      color: #2c2c2a;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid #c8d9ad;
+      padding: 2rem 1rem 1.5rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(90,130,50,0.07);
+    }
+
+    header h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 600;
+      color: #2c3d1a;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: #7a9e5a;
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .controls label {
+      font-size: 13px;
+      color: #5f5e5a;
+    }
+
+    .controls input[type="range"] {
+      width: 120px;
+      accent-color: #7a9e5a;
+      cursor: pointer;
+    }
+
+    .controls span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #3a5a1e;
+      min-width: 36px;
+    }
+
+    .hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #888780;
+      margin-top: 0.6rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 1rem;
+      background: #f0f5e8;
+      border-bottom: 1px solid #c8d9ad;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 500;
+      color: #3a6a1e;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid #b5cc92;
+      background: #fff;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      background: #c8d9ad;
+      color: #1e3a0a;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #2c3d1a;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #b5cc92;
+      margin-bottom: 0;
+    }
+
+    .section-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #7a9e5a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #c8d9ad;
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+    }
+
+    thead tr {
+      background: #c8d9ad;
+    }
+
+    thead th {
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #3a5a1e;
+      text-align: center;
+    }
+
+    thead th:first-child { width: 52px; }
+
+    .phrase-row {
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .phrase-row:nth-child(odd)  { background: #f0f5e8; }
+    .phrase-row:nth-child(even) { background: #ffffff; }
+    .phrase-row:hover           { background: #ddecc5 !important; }
+    .phrase-row:focus           { outline: 2px solid #7a9e5a; outline-offset: -2px; }
+
+    .phrase-row.speaking        { background: #b5cc92 !important; }
+
+    td {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #2c2c2a;
+      vertical-align: middle;
+    }
+
+    td:first-child {
+      text-align: center;
+      width: 52px;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #7a9e5a;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+
+    .play-btn:hover  { background: #5c8040; }
+    .play-btn:active { transform: scale(0.93); }
+
+    .play-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: #fff;
+    }
+
+    .phrase-row.speaking .play-btn { background: #3a6a1e; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #3a6a1e;
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 20px;
+      border-radius: 20px;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 13px;
+      color: #888780;
+      font-style: italic;
+      border-top: 1px solid #c8d9ad;
+      background: #fff;
+    }
+
+    @media (max-width: 500px) {
+      td { padding: 10px 10px; font-size: 13px; }
+      header { padding: 1.2rem 1rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Waxing Service Guide</h1>
+  <p>왁싱 서비스 안내문</p>
+  <div class="controls">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a9e5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    <label for="rate">Speed</label>
+    <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="0.9" />
+    <span id="rate-out">0.9x</span>
+  </div>
+  <div class="hint">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    Click any row to hear it spoken aloud
+  </div>
+</header>
+
+<nav id="nav"></nav>
+
+<main id="main"></main>
+
+<footer>Thank you for visiting us &nbsp;|&nbsp; 방문해주셔서 감사합니다</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const sections = [
+  {
+    id: 'during',
+    icon: '✦',
+    title: 'During Treatment',
+    rows: [
+      "Please try to relax your arm.",
+      "Please keep your eyes closed for a moment.",
+      "I'm applying soothing gel now.",
+      "The wax may feel a little hot.",
+      "Let me know if the temperature feels too hot.",
+      "I'm removing the wax now — 1, 2, 3!",
+      "Please lift your chin slightly.",
+      "Please turn your face this way.",
+      "It may sting for a second.",
+      "Almost done!",
+      "We're all done! I'll help you with payment at the front.",
+      "Smooth skin feels so nice, right?"
+    ]
+  },
+  {
+    id: 'eyebrow',
+    icon: '✦',
+    title: 'Eyebrow Treatment',
+    rows: [
+      "Please check the shape and let me know what you think.",
+      "I'll make it look natural and clean.",
+      "Please avoid makeup on the eyebrow area today.",
+      "Your brows look amazing!"
+    ]
+  },
+  {
+    id: 'discount',
+    icon: '✦',
+    title: 'Discount Promotions',
+    rows: [
+      "We offer 20% OFF on waxing services!",
+      "Enjoy 20% OFF on ingrown care products today!",
+      "Finger waxing is FREE today"
+    ]
+  },
+  {
+    id: 'product',
+    icon: '✦',
+    title: 'Product Information',
+    rows: [
+      "This product helps prevent ingrown hairs.",
+      "Helps soothe irritated skin.",
+      "Great for sensitive skin.",
+      "Apply daily for the best results.",
+      "Please use after waxing or shaving.",
+      "Helps reduce redness and bumps."
+    ]
+  },
+  {
+    id: 'payment',
+    icon: '✦',
+    title: 'Payment',
+    rows: [
+      "Your card payment is being processed. Please wait a moment.",
+      "You can also pay with Naver Pay or Apple Pay.",
+      "Your payment has been completed. Would you like us to send the receipt by text message?",
+      "Thank you for your payment. We look forward to seeing you again."
+    ]
+  },
+  {
+    id: 'aftercare',
+    icon: '✦',
+    title: 'Aftercare Instructions',
+    rows: [
+      "Please do not touch or scratch the treated area.",
+      "Keep the area clean and moisturized.",
+      "Avoid direct sunlight after treatment.",
+      "Exfoliate gently after 3 days.",
+      "Redness is normal and should calm down soon.",
+      "Your skin may feel sensitive for a few hours.",
+      "Moisturizing is very important after waxing."
+    ]
+  }
+];
+
+const playIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+const stopIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+
+let currentRow = null;
+let synth = window.speechSynthesis;
+
+function getRate() {
+  return parseFloat(document.getElementById('rate').value);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function speak(text, row) {
+  synth.cancel();
+  if (currentRow) {
+    currentRow.classList.remove('speaking');
+    currentRow.querySelector('.play-btn').innerHTML = playIcon;
+    if (currentRow === row) { currentRow = null; return; }
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = getRate();
+  utter.onend = () => {
+    row.classList.remove('speaking');
+    row.querySelector('.play-btn').innerHTML = playIcon;
+    currentRow = null;
+  };
+  utter.onerror = () => {
+    row.classList.remove('speaking');
+    row.querySelector('.play-btn').innerHTML = playIcon;
+    currentRow = null;
+    showToast('TTS not supported in this browser');
+  };
+  row.classList.add('speaking');
+  row.querySelector('.play-btn').innerHTML = stopIcon;
+  currentRow = row;
+  synth.speak(utter);
+}
+
+const main = document.getElementById('main');
+const nav  = document.getElementById('nav');
+
+sections.forEach(sec => {
+  const navA = document.createElement('a');
+  navA.href = '#' + sec.id;
+  navA.textContent = sec.title;
+  nav.appendChild(navA);
+
+  const div = document.createElement('div');
+  div.className = 'section';
+  div.id = sec.id;
+
+  const header = document.createElement('div');
+  header.className = 'section-header';
+  header.innerHTML = `<span class="section-icon" aria-hidden="true">□</span>${sec.title}`;
+  div.appendChild(header);
+
+  const table = document.createElement('table');
+  table.innerHTML = `<thead><tr><th></th><th>English</th></tr></thead>`;
+  const tbody = document.createElement('tbody');
+
+  sec.rows.forEach(text => {
+    const tr = document.createElement('tr');
+    tr.className = 'phrase-row';
+    tr.tabIndex = 0;
+    tr.setAttribute('aria-label', 'Play: ' + text);
+    tr.innerHTML = `<td><button class="play-btn" tabindex="-1" aria-hidden="true">${playIcon}</button></td><td>${text}</td>`;
+    tr.addEventListener('click', () => speak(text, tr));
+    tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); speak(text, tr); } });
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  div.appendChild(table);
+  main.appendChild(div);
+});
+
+document.getElementById('rate').addEventListener('input', function() {
+  document.getElementById('rate-out').textContent = parseFloat(this.value).toFixed(1) + 'x';
+});
+</script>
+</body>
+</html>
